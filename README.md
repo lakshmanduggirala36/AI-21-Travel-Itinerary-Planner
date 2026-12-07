@@ -1,3 +1,4 @@
+https://github.com/user-attachments/assets/1c269824-51b0-4600-b137-9a1a3f5b5736
 # AI-21 Travel Itinerary Planner — WanderWise
 
 A student mini-project built with Streamlit, Groq API and Pandas.
