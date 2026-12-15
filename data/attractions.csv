@@ -1,0 +1,12 @@
+
+place_id,attraction,city,type,entry_fee,visit_hours,open_days
+P001,Taj Mahal,Agra,Historical,50,3,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P002,Marina Beach,Chennai,Beach,0,2,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P003,Meenakshi Temple,Madurai,Religious,0,2,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P004,Mysore Palace,Mysore,Historical,100,2,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P005,Red Fort,Delhi,Historical,50,2,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P006,Qutub Minar,Delhi,Historical,40,2,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P007,Gateway of India,Mumbai,Monument,0,1,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P008,India Gate,Delhi,Monument,0,1,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P009,Hawa Mahal,Jaipur,Historical,50,2,Mon-Tue-Wed-Thu-Fri-Sat-Sun
+P010,Charminar,Hyderabad,Historical,25,1,Mon-Tue-Wed-Thu-Fri-Sat-Sun
