@@ -21,47 +21,6 @@ A student mini-project built with Streamlit, Groq API and Pandas.
 - A Groq API key
 - Internet connection for the Groq API
 
-## Run locally on macOS
-
-1. Open Terminal and move into this project folder:
-   ```bash
-   cd ~/Desktop/AI-21-Travel-Itinerary-Planner
-   ```
-   If you saved the folder elsewhere, use that folder's path instead.
-
-2. Create and activate a virtual environment:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. Install packages:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Create your private environment file:
-   ```bash
-   cp .env.example .env
-   ```
-   Open `.env` in VS Code and replace `your_groq_api_key_here` with your actual key. Never share it or commit `.env`.
-
-5. Start the app:
-   ```bash
-   streamlit run app.py
-   ```
-   Streamlit will show a local URL, usually `http://localhost:8501`.
-
-## Groq model
-The default model is set in `.env.example` as `openai/gpt-oss-20b`. If that model is unavailable for your Groq account, set `GROQ_MODEL` to a currently available model shown in your Groq console.
-
-## Streamlit Community Cloud secrets
-In the deployed app's Settings → Secrets, add:
-```toml
-GROQ_API_KEY = "your_real_key"
-GROQ_MODEL = "openai/gpt-oss-20b"
-```
-Do not put the real key in GitHub.
 
 ## Project structure
 ```text
