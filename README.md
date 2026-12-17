@@ -5,6 +5,8 @@ https://github.com/user-attachments/assets/1c269824-51b0-4600-b137-9a1a3f5b5736
 
 A student mini-project built with Streamlit, Groq API and Pandas.
 
+**Live application:** [Open WanderWise](https://ai-21-travel-itinerary-planner-6ntc498cltyqwdtkbz3ykx.streamlit.app/) — page loaded on 17 Dec 2026; AI generation is blocked by missing Groq credentials. See [actual verification](verification-2026-12-17.md).
+
 ## Features
 - Upload/reads an attractions CSV dataset and previews it.
 - Filters attractions by city and interest using Pandas.
@@ -14,7 +16,7 @@ A student mini-project built with Streamlit, Groq API and Pandas.
 - Displays day-wise itinerary cards and downloads a text itinerary.
 
 ## Important dataset note
-`data/attractions.csv` contains 80 real attraction names across 8 Indian cities. The fee, visit-hour and opening-day values are **sample/demo planning values**, not verified current facts. Verify and replace them using official attraction sources before real travel. This is disclosed in the app because travel details can change.
+`data/attractions.csv` contains 10 real attraction names across 8 Indian cities. The fee, visit-hour and opening-day values are **sample/demo planning values**, not verified current facts. Verify and replace them using official attraction sources before real travel. This is disclosed in the app because travel details can change.
 
 ## Requirements
 - Python 3.10 or newer
@@ -32,8 +34,8 @@ AI-21-Travel-Itinerary-Planner/
 ├── README.md
 ├── data/
 │   └── attractions.csv
-├── prompts/
-│   └── itinerary_prompt.txt
+├── tests/
+│   └── test_validation.py
 └── test-log.md
 ```
 
@@ -44,7 +46,7 @@ AI-21-Travel-Itinerary-Planner/
 4. Groq returns JSON containing day numbers, place IDs, notes and tips.
 5. Python validates that every ID belongs to the filtered data, each attraction is open on the planned weekday, and daily visit hours do not exceed 8.
 6. Python calculates all fees and totals from the CSV.
-7. If validation fails, the app asks the model to regenerate (up to three attempts).
+7. If validation fails, the app asks the model to regenerate (up to three attempts). The prompt is embedded in `app.py`.
 
 ## Responsible AI checks
 - The model may only choose attractions present in the filtered CSV.
@@ -52,3 +54,13 @@ AI-21-Travel-Itinerary-Planner/
 - Dataset values are marked as demo values and must be verified before travel.
 - API keys are kept outside source code.
 - Do not upload real personal or confidential data.
+
+## Run locally
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+Copy .env.example to .env and insert your own key locally (never commit it). On Streamlit Community Cloud, deploy main branch, app.py, and add GROQ_API_KEY in the application's Secrets settings. The link above is the public app, not the source repository.
+
+## Actual test evidence
+Run `python -m unittest discover -s tests -v` from the repository root. See [verification-2026-12-17.md](verification-2026-12-17.md) for before/after results, a real browser smoke test and outstanding AI configuration. [test-log.md](test-log.md) remains the broader manual test plan.

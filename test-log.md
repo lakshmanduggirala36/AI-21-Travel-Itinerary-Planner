@@ -1,4 +1,4 @@
-dir .\data# Test Log — AI-21 Travel Itinerary Planner
+# Test Log — AI-21 Travel Itinerary Planner
 
 Run each test after configuring a working Groq API key. Record the actual result and date. Do not mark a test PASS unless you ran it.
 
@@ -22,3 +22,6 @@ Run each test after configuring a working Groq API key. Record the actual result
 - Result before change:
 - Result after change:
 - Did the change help? Explain honestly:
+
+## 17 Dec 2026 verification
+See [actual regressions and live smoke check](verification-2026-12-17.md). The manual test cases above were not all run; the live UI opened, but itinerary generation failed because the key is missing.

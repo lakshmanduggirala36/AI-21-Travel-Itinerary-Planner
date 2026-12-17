@@ -155,7 +155,10 @@ def validate_plan(plan, candidate_rows, trip_days, start_date, total_budget):
 
     for day_index, day in enumerate(plan["days"][:trip_days]):
         day_number = day_index + 1
-        place_ids = day.get("place_ids", []) if isinstance(day, dict) else []
+        if not isinstance(day, dict):
+            errors.append(f"Day {day_number}: expected an object.")
+            continue
+        place_ids = day.get("place_ids")
         if not isinstance(place_ids, list):
             errors.append(f"Day {day_number}: place_ids must be a list.")
             continue
